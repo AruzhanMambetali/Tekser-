@@ -1,0 +1,18 @@
+# Target architecture (see docs/ARCHITECTURE.md). For RK2 only `app` is required;
+# postgres / redis / prometheus are prepared for the next milestone.
+services:
+  app:
+    build: .
+    ports: ["4000:4000"]
+    environment:
+      STAGE_MS: "1400"
+    restart: unless-stopped
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["full"]
+    environment: { POSTGRES_DB: tekser, POSTGRES_USER: tekser, POSTGRES_PASSWORD: tekser_dev }
+    ports: ["5432:5432"]
+  redis:
+    image: redis:7-alpine
+    profiles: ["full"]
+    ports: ["6379:6379"]
