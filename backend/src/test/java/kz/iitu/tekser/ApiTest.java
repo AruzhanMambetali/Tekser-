@@ -137,6 +137,17 @@ class ApiTest {
     }
 
     @Test
+    void newAssignmentWithInvalidDeadlineIsRejected() throws Exception {
+        // Regression: a mistyped year (e.g. 202623) used to cause 500 Internal Server Error.
+        mvc.perform(post("/api/assignments").header("X-User-Id", "t1").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"courseId\":\"c1\",\"title\":\"Lab\",\"deadline\":\"+202623-12-12T23:59\"}"))
+                .andExpect(status().isBadRequest());
+        mvc.perform(post("/api/assignments").header("X-User-Id", "t1").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"courseId\":\"c1\",\"title\":\"Lab\",\"deadline\":\"2026-12-12T23:59\",\"groupIds\":[\"g1\"]}"))
+                .andExpect(status().isCreated());
+    }
+
+    @Test
     void gradebookGroupsAssignmentsByBlocks() throws Exception {
         JsonNode gb = getJson("/api/courses/c4/gradebook?groupId=g5", "t1");
         assertEquals(3, gb.get("blocks").size());

@@ -175,9 +175,14 @@ public class TeacherController {
         @SuppressWarnings("unchecked")
         List<String> tests = ((List<String>) b.getOrDefault("testNames", List.of())).stream().filter(t -> !t.isBlank()).toList();
 
-        Instant dl = deadline.length() == 16
-                ? java.time.LocalDateTime.parse(deadline).atZone(java.time.ZoneId.of("Asia/Almaty")).toInstant()
-                : Instant.parse(deadline);
+        Instant dl;
+        try {
+            dl = deadline.length() == 16
+                    ? java.time.LocalDateTime.parse(deadline).atZone(java.time.ZoneId.of("Asia/Almaty")).toInstant()
+                    : Instant.parse(deadline);
+        } catch (java.time.format.DateTimeParseException e) {
+            throw ApiException.badRequest("Invalid deadline date: " + deadline);
+        }
         Assignment a = new Assignment("n" + Long.toString(System.currentTimeMillis(), 36), c.id(),
                 str(b, "blockId", c.id() + "-m2"), str(b, "type", "lab"),
                 new L10n(title, title), new L10n(str(b, "description", ""), str(b, "description", "")), dl,
