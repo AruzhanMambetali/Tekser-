@@ -47,6 +47,31 @@ Tekser берёт эти повторяющиеся шаги на себя:
 
 Сервисы взаимодействуют через API и/или очередь сообщений.
 
+## Запуск прототипа (РК2)
+
+Нужны **Java 21 + Maven** и **Node.js 20+**. Каждая команда — в своём терминале:
+
+```bash
+cd backend  && mvn spring-boot:run           # API (Spring Boot) → http://localhost:4000
+cd frontend && npm install && npm run dev    # UI (React)        → http://localhost:5173
+```
+
+> Если путь к папке содержит кириллицу (например `Documents\диплом`), `spring-boot:run` на Windows падает с
+> `ClassNotFoundException`. Тогда запускайте `mvn compile exec:java` — это тот же сервер, но без отдельного процесса.
+
+Одним контейнером: `docker compose up --build` → http://localhost:4000. Тесты API: `cd backend && mvn test` (13 тестов).
+
+| Папка | Что внутри | Ответственный |
+|---|---|---|
+| `frontend/` | React + TypeScript + Vite: экраны студента и преподавателя, RU/EN, светлая/тёмная тема, синий/красный акцент | Kunapiya Nurkamal |
+| `backend/` | Java 21 + Spring Boot: REST API, роли, очередь проверок, отчёты, оценки, журнал, CSV | Mambetali Aruzhan |
+| `Dockerfile`, `docker-compose.yml`, `backend/.../check/` | контейнеризация, песочница (пока симуляция), метрики | Zhanabergen Akku |
+| `backend/src/test/`, `docs/` | автотесты API (JUnit 5 + MockMvc), документация, план демо | Sagidullaeva Nurshat |
+
+Структура данных: **поток → группа → предмет → блок (модуль до РК1 / до РК2 / итоговый проект) → задание → попытка**.
+Демо-данные: 2 потока, 5 групп, 30 студентов, 2 преподавателя, 7 предметов (у Касымова — 4 предмета в двух потоках).
+План демонстрации — в [docs/RK2.md](docs/RK2.md), объяснение кода и ролей — в [docs/TEAM_GUIDE.md](docs/TEAM_GUIDE.md).
+
 ## Дизайн интерфейса
 
 Кликабельный прототип сделан в Figma: 9 экранов для компьютера (1440 px) и 9 для телефона (390 px). Стиль сдержанный, рассчитан на студентов и преподавателей 18–50 лет.
