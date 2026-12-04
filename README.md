@@ -59,7 +59,7 @@ cd frontend && npm install && npm run dev    # UI (React)        → http://loca
 > Если путь к папке содержит кириллицу (например `Documents\диплом`), `spring-boot:run` на Windows падает с
 > `ClassNotFoundException`. Тогда запускайте `mvn compile exec:java` — это тот же сервер, но без отдельного процесса.
 
-Одним контейнером: `docker compose up --build` → http://localhost:4000. Тесты API: `cd backend && mvn test` (13 тестов).
+Одним контейнером: `docker compose up --build` → http://localhost:4000. Тесты API: `cd backend && mvn test` (14 тестов).
 
 | Папка | Что внутри | Ответственный |
 |---|---|---|

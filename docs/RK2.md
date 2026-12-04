@@ -12,7 +12,7 @@ If the folder path contains Cyrillic letters (e.g. `Documents\диплом`), `s
 
 Docker (one container): `docker compose up --build` → http://localhost:4000
 
-Tests: `cd backend && mvn test` (13 JUnit tests).
+Tests: `cd backend && mvn test` (14 JUnit tests).
 
 ## 2. Demo script (~5–6 minutes)
 
@@ -24,7 +24,7 @@ Tests: `cd backend && mvn test` (13 JUnit tests).
 | 4 | Aruzhan | While the live progress page runs: Spring Boot controllers, queue → worker thread pool → stages, polling, roles. |
 | 5 | Akku | On the report: build/run/tests/metrics; sandbox limits (CPU, memory, time, no network); Dockerfile (3 stages) and docker-compose. Tip: a URL with `fail` → build error, `slow` → time limit. |
 | 6 | Nurkamal | Log out → **Kasymov Erlan (instructor)**: 4 courses in 2 streams as cards → choose a course → choose a group (grouped by stream) → grading queue → **Save & next** → Gradebook. |
-| 7 | Nurshat | `mvn test` output (13 tests), what is covered, docs. |
+| 7 | Nurshat | `mvn test` output (14 tests), what is covered, docs. |
 
 ## 3. Why the interface is organised this way (supervisor's question)
 
@@ -69,9 +69,9 @@ collect — time, memory, CPU, test results — are the dataset for the ML part:
 and detecting anomalies."
 
 **Nurshat — QA & Documentation.**
-"I wrote 13 automated API tests with JUnit 5 and Spring MockMvc: authentication, role-based access,
+"I wrote 14 automated API tests with JUnit 5 and Spring MockMvc: authentication, role-based access,
 visibility of courses per group and per teacher, group filtering, URL and file-type validation,
-the full submission pipeline, build-error handling, grade validation and the gradebook structure.
+the full submission pipeline, build-error handling, grade validation, the gradebook structure and deadline validation.
 All tests pass. I also maintain the README, this demo plan and the architecture description."
 
 ## 5. What is real and what is simulated (be honest if asked)
